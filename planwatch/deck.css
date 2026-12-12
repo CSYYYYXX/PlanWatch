@@ -1,0 +1,64 @@
+.bound {max-width:1020px}
+.title {margin:32px 0 16px}
+.paging {display:flex; align-items:center; gap:12px}
+.paging .icon {width:19px; height:19px}
+#prev svg {transform:rotate(90deg)}
+#advance svg {transform:rotate(-90deg)}
+.jump {position:relative; font:14px var(--mono)}
+.jump:focus-within {outline:2px solid var(--accent); outline-offset:4px}
+#jump {position:absolute; inset:0; width:100%; height:100%; opacity:0}
+#track {display:flex; height:4px; gap:3px}
+#track i {flex:1; background:var(--rule)}
+#track .done {background:var(--trace)}
+#track .skipped {background:var(--warning)}
+#track .here {background:var(--accent)}
+h2 {font-size:15px}
+#meta {overflow-wrap:anywhere}
+#question {margin:25px 0 26px; border-bottom:1px solid var(--rule); padding-bottom:24px}
+#prompt {margin-top:10px}
+#warning {margin-top:15px}
+textarea {
+  display:block; width:100%; min-height:166px; resize:vertical;
+  margin:16px 0; padding:18px; font:14px/1.65 var(--mono);
+  border:1px solid var(--rule); border-radius:6px; background:var(--quiet);
+}
+textarea::placeholder {color:var(--muted)}
+.columns {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-block:1px solid var(--rule); background:var(--quiet)}
+article {padding:18px 22px}
+article + article {border-left:1px solid var(--rule)}
+article h2 {font:600 13px/1.5 var(--mono); color:var(--accent); margin-bottom:12px}
+article pre {min-height:135px}
+.votes {margin-top:20px}
+#votes {display:grid; grid-template-columns:repeat(4,1fr); gap:9px}
+#votes button,.primary {border:1px solid var(--rule); padding:9px 20px; border-radius:6px; font-weight:550; flex:none}
+#votes button:hover {border-color:var(--accent)}
+#votes button[aria-pressed=true] {border-color:var(--accent); background:var(--wash); color:var(--accent)}
+.primary {background:var(--accent); color:var(--on-accent); border-color:transparent}
+.primary:hover:enabled {filter:brightness(.93)}
+.navigation {margin:18px 0 30px}
+.navigation > div {margin-left:auto}
+#verdict {font-weight:550; color:var(--accent)}
+#score {display:grid; grid-template-columns:repeat(6,1fr); gap:22px; border-block:1px solid var(--rule); padding:22px 0}
+#score strong {display:block; margin-top:5px; font-size:23px; font-weight:600; line-height:1.3}
+@media(max-width:760px) {
+  #question > .hline {align-items:flex-start; flex-wrap:nowrap}
+  #copy {flex:none}
+  .title {margin:20px 0 13px}
+  .paging {gap:3px}
+  h1 {font-size:22px}
+  .columns {grid-template-columns:1fr}
+  article {padding:16px}
+  article + article {border:0; border-top:1px solid var(--rule)}
+  article pre {min-height:0}
+  #score {grid-template-columns:repeat(3,1fr); gap:16px}
+  #score strong {font-size:19px}
+  #votes {width:100%; gap:6px}
+  #votes button {padding:11px 4px; font-size:13px}
+  textarea {font-size:16px; padding:12px}
+}
+@media(max-width:430px) {
+  #votes {grid-template-columns:repeat(2,1fr)}
+  .private + .actions {gap:0}
+  .toolbar {gap:6px}
+  .paging .quiet {padding:5px}
+}

@@ -1,0 +1,3 @@
+include LICENSE README.md README.zh-CN.md CONTRIBUTING.md
+include docs/wordmark.svg docs/overview.png docs/overview-en.png docs/replay.png docs/replay-en.png
+include tests/*.py tests/*.mjs

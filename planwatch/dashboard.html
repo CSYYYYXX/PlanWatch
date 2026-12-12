@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>PlanWatch</title>
+  <style>/*STYLES*/</style>
+</head>
+<body>
+<!--TOP-->
+<main class="bound">
+  <section class="filters">
+    <div class="source">
+      <h1>
+        <span id="modelName"></span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg>
+        <select id="model" data-label-zh="选择模型与推理档位" data-label-en="Model and reasoning effort"></select>
+      </h1>
+      <p class="subtle" id="context"></p>
+    </div>
+    <div id="ranges" role="group" data-label-zh="每期长度" data-label-en="Period length"></div>
+  </section>
+
+  <section aria-labelledby="heading">
+    <div class="plot-head">
+      <div>
+        <h2 id="heading"></h2>
+        <div class="reading" aria-live="polite">
+          <span id="value"></span>
+          <span id="delta"></span>
+        </div>
+      </div>
+      <div id="legend"></div>
+    </div>
+    <figure>
+      <div id="plot" role="slider" tabindex="0" aria-valuemin="1">
+        <svg id="chart" width="100%" height="100%" aria-hidden="true"></svg>
+        <div id="empty" class="subtle" hidden></div>
+        <div id="tip" hidden></div>
+      </div>
+      <figcaption class="subtle" id="low" hidden></figcaption>
+    </figure>
+  </section>
+
+  <table id="metrics">
+    <thead><tr>
+      <th data-zh="指标" data-en="Metric"></th>
+      <th class="history" data-zh="走势" data-en="Trend"></th>
+      <th data-zh="上期" data-en="Previous"></th>
+      <th data-zh="本期" data-en="Current"></th>
+      <th data-zh="变化" data-en="Change"></th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <section id="cases" hidden>
+    <div class="hline">
+      <h2 id="caseCount"></h2>
+      <span class="note" data-zh="文件含对话原文，请勿公开" data-en="Contains private messages. Do not share."></span>
+    </div>
+    <div id="entries"></div>
+  </section>
+  <footer class="hline"><span id="scope"></span><span id="version">PlanWatch / %%VERSION%%</span></footer>
+</main>
+
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="hline">
+    <h2 id="guideTitle" data-zh="统计口径" data-en="Method"></h2>
+    <button id="dismiss" class="quiet close" data-label-zh="关闭" data-label-en="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#closeIcon"/></svg></button>
+  </div>
+  <dl id="definitions"></dl>
+  <h3 data-zh="对比区间" data-en="Periods"></h3>
+  <p data-zh="固定天数从截止日向前取两段，按第几天对齐。全部历史按活跃日平分，多出的一天归本期。图中留空代表缺少分母，差值按未舍入的数值计算。" data-en="Fixed periods end at the cutoff date and align by day number. All history splits active days in half, with any extra day in the current period. Gaps have no denominator. Changes use unrounded values."></p>
+  <h3 data-zh="数据来源" data-en="Source"></h3>
+  <p id="stats"></p>
+  <p data-zh="追问按上一轮发问日期和回答模型归组。手动指定截止日时，只统计当天结束前的事件。任务难度、工具权限和日志版本都会影响这些数字。" data-en="Follow-ups count toward the previous turn’s start date and answering model. A manual cutoff excludes later events. Task difficulty, tool permissions and log formats affect the numbers."></p>
+</dialog>
+<script type="application/json" id="payload">/*PAYLOAD*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

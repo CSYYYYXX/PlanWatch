@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 106" width="896" height="106" role="img" aria-labelledby="title">
+  <title id="title">PlanWatch</title>
+  <style>
+    :root { color: #2852ea }
+    text { fill: #161b24 }
+    @media (prefers-color-scheme: dark) {
+      :root { color: #8da6ff }
+      text { fill: #f0f4ff }
+    }
+  </style>
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".14" stop-color="white"/>
+      <stop offset=".86" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade"><rect width="896" height="106" fill="url(#ink)"/></mask>
+  </defs>
+  <g mask="url(#fade)" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path stroke="#8b98ad" stroke-width="2" stroke-dasharray="4 6"
+          d="M0 69l42-8 42 9 42-8 42-14 42 17 42-10 M644 58l42-8 42 8 42-3 42 8 42-14 42 8"/>
+    <path stroke="currentColor" stroke-width="3"
+          d="M0 52l42-7 42 18 42-6 42-30 42 24 42-10 M644 42l42-8 42 20 42-34 42 26 42-5 42 10"/>
+    <g fill="currentColor">
+      <circle cx="168" cy="27" r="5"/>
+      <circle cx="252" cy="41" r="4"/>
+      <circle cx="644" cy="42" r="4"/>
+      <circle cx="770" cy="20" r="5"/>
+    </g>
+  </g>
+  <path transform="translate(285 26) scale(1.63)" fill="currentColor"
+        d="M0 6h7.6l4.8 14L19 3h7.5L16 29H8.2zM19.5 24 27.8 3h7.6L25 29h-3.7z"/>
+  <text x="354" y="71" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="53" font-weight="700" letter-spacing="-2.3">PlanWatch</text>
+</svg>

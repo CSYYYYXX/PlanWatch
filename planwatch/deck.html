@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>PlanWatch</title>
+  <style>/*STYLES*/</style>
+</head>
+<body>
+<!--TOP-->
+<main class="bound">
+  <section class="hline title">
+    <h1 data-zh="旧题重测" data-en="Replay"></h1>
+    <div class="paging">
+      <button id="prev" class="quiet" data-label-zh="上一题" data-label-en="Previous"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></button>
+      <div class="jump"><span id="counter"></span><select id="jump" data-label-zh="跳到题目" data-label-en="Go to question"></select></div>
+      <button id="advance" class="quiet" data-label-zh="下一题" data-label-en="Next"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></button>
+    </div>
+  </section>
+  <div id="track" aria-hidden="true"></div>
+  <section id="question">
+    <div class="hline">
+      <div class="hline">
+        <h2 data-zh="原始问题" data-en="Original prompt"></h2>
+        <div id="meta" class="subtle"></div>
+      </div>
+      <button class="quiet" id="copy">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copyIcon"/></svg>
+        <span id="copyText" aria-live="polite"></span>
+      </button>
+    </div>
+    <pre id="prompt"></pre>
+    <p class="note" id="warning" hidden data-zh="原回答调用过工具。请先还原工作区与权限，无法还原可跳过。" data-en="The original used tools. Restore the workspace and permissions or skip this question."></p>
+  </section>
+  <section id="input">
+    <h2><label for="candidate" data-zh="新回答" data-en="New answer"></label></h2>
+    <textarea id="candidate" rows="7" autocomplete="off" spellcheck="false"></textarea>
+  </section>
+  <section id="review" hidden>
+    <div class="columns">
+      <article><h2 id="hA"></h2><pre id="a"></pre></article>
+      <article><h2 id="hB"></h2><pre id="b"></pre></article>
+    </div>
+    <div class="hline votes">
+      <div id="votes" role="group" data-label-zh="哪些回答通过？" data-label-en="Which answers passed?">
+        <button data-pass="11" data-zh="都通过" data-en="Both pass"></button>
+        <button data-pass="10" data-zh="仅 A 通过" data-en="A only"></button>
+        <button data-pass="01" data-zh="仅 B 通过" data-en="B only"></button>
+        <button data-pass="00" data-zh="都未通过" data-en="Neither"></button>
+      </div>
+      <button class="quiet" id="edit" data-zh="重新输入" data-en="Edit answer"></button>
+    </div>
+  </section>
+  <div class="hline navigation">
+    <span id="verdict" aria-live="polite"></span>
+    <div class="hline">
+      <button id="skip" class="quiet"></button>
+      <button id="reveal" class="primary" disabled data-zh="并排比较" data-en="Compare answers"></button>
+      <button id="next" class="primary" hidden></button>
+    </div>
+  </div>
+
+  <section aria-live="polite" id="score"></section>
+  <footer class="hline">
+    <span data-zh="文件含原文。刷新会清空评分，请先导出 CSV。" data-en="Private messages inside. Export scores before refreshing."></span>
+    <span>PlanWatch / %%VERSION%%</span>
+  </footer>
+</main>
+
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="hline">
+    <h2 id="guideTitle" data-zh="评分规则" data-en="Scoring"></h2>
+    <button id="dismiss" class="quiet close" data-label-zh="关闭" data-label-en="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#closeIcon"/></svg></button>
+  </div>
+  <h3 data-zh="先复现条件" data-en="Match conditions"></h3>
+  <p data-zh="把原问题交给待测助手，粘贴新回答。核对上下文、代码和工具权限，无法复现的题可跳过。题单不会自动调用模型。" data-en="Ask the new assistant the original question and paste its answer. Match code, context and permissions. Skip tasks you cannot recreate. The page makes no model calls."></p>
+  <h3 data-zh="用同一标准判定" data-en="Use one acceptance test"></h3>
+  <p data-zh="新旧回答随机排列。评分后显示来源。通过率只统计已评分题目。仅旧回答通过算退步，仅新回答通过算改善。" data-en="The two answers appear in random order. Scoring reveals their origin. Rates use scored pairs only. A regression means only the old answer passed. A gain means only the new one passed."></p>
+  <h3 data-zh="保留结果" data-en="Keep results"></h3>
+  <p data-zh="原问题与旧回答保存在本文件。新回答与评分只在当前页保留。导出的 CSV 仅含题号、跳过标记和两次通过情况。" data-en="This file contains original prompts and answers. New answers and scores stay in memory. CSV contains only question numbers, skip flags and pass indicators."></p>
+</dialog>
+<script type="application/json" id="payload">/*PAYLOAD*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

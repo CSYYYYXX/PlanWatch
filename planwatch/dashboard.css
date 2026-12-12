@@ -1,0 +1,101 @@
+.filters {display:flex; align-items:center; justify-content:space-between; gap:16px; padding:32px 0 25px; border-bottom:1px solid var(--rule)}
+.source {min-width:0}
+.source h1 {display:flex; position:relative; width:fit-content; align-items:center; max-width:100%; gap:8px}
+#modelName {overflow:hidden; white-space:nowrap; text-overflow:ellipsis; letter-spacing:-.9px; line-height:1.4}
+.source .icon {width:23px; height:23px; stroke-width:2}
+.source select {position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:15px}
+.source h1:focus-within {outline:2px solid var(--accent); outline-offset:4px}
+.source h1:hover {color:var(--accent)}
+#context {margin-top:3px; overflow-wrap:anywhere}
+#ranges {display:flex; gap:2px; padding:3px; background:var(--quiet); border-radius:7px; flex:none}
+#ranges button {min-height:30px; padding:5px 15px; border-radius:5px; font-size:13px; color:var(--muted); white-space:nowrap; font-weight:500}
+#ranges button[aria-pressed=true] {color:var(--ink); background:var(--paper); box-shadow:0 0 0 1px rgb(65 78 93 / .08),0 1px 3px rgb(15 22 45 / .11); font-weight:650}
+#ranges button:hover {color:var(--ink)}
+.plot-head {display:flex; align-items:flex-end; justify-content:space-between; padding:28px 0 10px; gap:16px}
+#heading {font-size:15px; font-weight:550; letter-spacing:.1px}
+.reading {display:flex; align-items:baseline; gap:16px; margin-top:4px}
+#value {font-size:54px; font-weight:600; letter-spacing:-2.4px; line-height:1.15}
+#value small {font-size:.63em; letter-spacing:-.8px; margin-left:4px; font-weight:500}
+#delta {font-size:14px; color:var(--accent); font-weight:550}
+#legend {margin-bottom:5px; display:grid; gap:7px; font-size:13px; color:var(--muted)}
+.key {display:flex; align-items:center; gap:9px}
+.key:first-child {color:var(--ink)}
+.key::before {content:""; display:block; width:20px; border-top:2px solid var(--accent)}
+.key + .key::before {border-top:2px dashed var(--trace)}
+.key time {font:12px var(--mono); margin-left:auto; padding-left:4px}
+#plot {height:clamp(214px, 28vh, 314px); position:relative; cursor:crosshair; touch-action:pan-y; outline-offset:3px}
+#chart {display:block; overflow:visible; user-select:none}
+#chart text {font:12px var(--type); fill:var(--muted)}
+.grid {stroke:var(--rule); stroke-width:1; shape-rendering:crispEdges}
+.area {fill:var(--accent); opacity:.05}
+.trace {fill:none; stroke:var(--accent); stroke-width:2.6; stroke-linejoin:round; stroke-linecap:round}
+.trace.prior {stroke:var(--trace); stroke-width:1.9; stroke-dasharray:5 5}
+.dot {fill:var(--paper); stroke:var(--accent); stroke-width:2}
+.dot.prior {stroke:var(--trace)}
+#focusLine {stroke:var(--muted); stroke-width:1; opacity:.5}
+#empty {position:absolute; inset:0; display:grid; place-items:center; background:var(--paper)}
+#tip {position:absolute; top:8px; min-width:min(238px,100%); max-width:100%; background:var(--paper); border:1px solid var(--rule); border-radius:6px; box-shadow:0 6px 22px rgb(0 0 0 / .08); padding:10px 12px; pointer-events:none}
+#tip .key {font-size:12px; gap:6px; line-height:1.85; flex-wrap:wrap}
+#tip .key::before {width:12px}
+#tip b {margin-left:auto}
+#low {margin-top:9px; color:var(--warning)}
+#metrics {width:100%; border-collapse:collapse; margin-top:25px; font-size:14px}
+#metrics th,#metrics td {text-align:right; border-bottom:1px solid var(--rule); padding:13px 15px; font-weight:450; white-space:nowrap}
+#metrics thead th {font-size:12px; font-weight:500; color:var(--muted); padding-block:11px}
+#metrics tr > :first-child {text-align:left; padding-left:18px}
+#metrics tbody tr {cursor:pointer}
+#metrics tbody tr:hover {background:var(--quiet)}
+#metrics tbody tr.chosen {background:var(--wash)}
+#metrics tr.chosen th {box-shadow:inset 3px 0 var(--accent)}
+#metrics .history {text-align:left; width:18%}
+#metrics .history svg {display:block; width:112px; max-width:100%}
+#metrics .history rect {fill:var(--trace)}
+#metrics .history .current {fill:var(--accent)}
+#metrics button {font-weight:550; text-align:left; white-space:normal}
+#metrics .chosen button {color:var(--accent)}
+#metrics .pp {white-space:nowrap}
+#metrics small {color:var(--muted); font-size:12px; margin-right:18px}
+#metrics b {display:inline-block; min-width:54px; font-weight:550}
+#metrics td:last-child {width:18%}
+#cases {margin:30px 0 12px}
+#entries {margin-top:15px}
+details {border-top:1px solid var(--rule); padding:15px 0}
+summary {overflow-wrap:anywhere}
+summary small {color:var(--muted); margin:0 14px 0 6px}
+details h3 {margin:18px 0 6px; color:var(--muted)}
+details pre {background:var(--quiet); padding:12px 16px; font-size:13px}
+#version {font-family:var(--mono)}
+@media(max-width:920px) {
+  #metrics .history {display:none}
+  #metrics th,#metrics td {padding:12px 8px}
+  #metrics small {margin-right:8px}
+  #ranges button {padding:5px 12px}
+}
+@media(max-width:760px) {
+  .filters {align-items:stretch; flex-direction:column; gap:14px; padding:20px 0}
+  .source h1 {font-size:24px}
+  #ranges button {min-height:36px; flex:1; padding:4px}
+  .plot-head {padding:22px 0 6px}
+  #value {font-size:42px}
+  #metrics {margin-top:16px; font-size:13px}
+  #metrics small, #metrics .pp {display:block; margin:2px 0 0; font-size:11px; color:var(--muted)}
+  #metrics b {min-width:0}
+  #metrics tr>:first-child {padding-left:9px}
+  #metrics td,#metrics th {padding:10px 5px; white-space:normal}
+}
+@media(max-width:570px) {
+  #legend {font-size:11px; gap:4px; margin-bottom:0}
+  .key {gap:6px}
+  .key::before {width:14px}
+  .key time {font-size:11px; padding:0}
+  .plot-head {flex-direction:column; gap:12px; align-items:stretch}
+  #legend .key {justify-content:flex-start}
+  #legend .key time {margin-left:4px}
+  #plot {height:193px}
+  #chart text {font-size:11px}
+  #metrics {font-size:12px; table-layout:fixed}
+  #metrics tr>:first-child {width:30%}
+  #metrics td:last-child {width:22%}
+  #metrics th,#metrics td {padding-inline:3px; overflow-wrap:anywhere}
+  #version {display:none}
+}

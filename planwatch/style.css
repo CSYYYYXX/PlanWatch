@@ -1,0 +1,97 @@
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #17191e;
+  --muted: #636872;
+  --rule: #e3e5e9;
+  --quiet: #f5f6f8;
+  --accent: #244feb;
+  --on-accent: white;
+  --wash: #f2f5ff;
+  --trace: #8c939f;
+  --warning: #a55012;
+  --type: -apple-system, BlinkMacSystemFont, "Segoe UI", Lato, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(18px, 5vw, 72px);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141518;
+  --ink: #f1f2f5;
+  --muted: #aaafbb;
+  --rule: #303238;
+  --quiet: #202126;
+  --accent: #91abff;
+  --on-accent: #0a163b;
+  --wash: #1c2542;
+  --trace: #9196a3;
+  --warning: #f3b981;
+}
+* {box-sizing: border-box}
+[hidden] {display:none !important}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:14px/1.5 var(--type);
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+button, textarea, select, input {font:inherit; color:inherit; border:0; background:none; padding:0; margin:0}
+button, summary, select {cursor:pointer}
+button:disabled {cursor:default; opacity:.42}
+button:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
+select:focus-visible, textarea:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+h1,h2,h3,p,pre,figure,dl,dd {margin:0}
+h1,h2,h3 {line-height:1.25; font-weight:650}
+h1 {font-size:28px; letter-spacing:-.6px}
+h2 {font-size:18px}
+h3 {font-size:14px}
+pre {white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.75 var(--mono); tab-size:4}
+.bound {width:min(1080px, 100% - 2 * var(--gutter)); margin-inline:auto}
+.top {border-bottom:1px solid var(--rule)}
+.toolbar,.identity,.actions,.quiet,.private,.hline {display:flex; align-items:center}
+.toolbar {min-height:66px; gap:18px}
+.identity {font:800 21px/1 var(--type); letter-spacing:-.85px; gap:6px}
+.mark {width:34px; height:30px; color:var(--accent)}
+.icon {width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none}
+.private {gap:6px; color:var(--warning); font-size:12px}
+.private .icon {width:14px}
+.actions {margin-left:auto; gap:9px}
+.divider {width:1px; height:16px; background:var(--rule); margin-inline:5px}
+.quiet {justify-content:center; padding:7px 9px; min-height:34px; gap:7px; font-weight:500; font-size:13px; color:var(--muted); border-radius:5px}
+.quiet:hover:enabled {background:var(--quiet); color:var(--ink)}
+#language {font-size:12px; font-weight:650; min-width:35px}
+.hline {justify-content:space-between; gap:12px; flex-wrap:wrap}
+.subtle {font-size:13px; color:var(--muted)}
+.note {color:var(--warning); font-size:13px}
+footer {margin:28px 0 36px; color:var(--muted); font-size:12px}
+dialog {
+  width:min(495px,calc(100% - 32px));
+  max-height:85dvh;
+  padding:26px 30px 30px;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--rule);
+  border-radius:12px;
+}
+dialog::backdrop {background:rgb(16 20 30 / .35)}
+dialog h3,dt {font-weight:650; margin:18px 0 4px}
+dialog p,dd {font-size:13px; color:var(--muted); line-height:1.75}
+dialog .close {margin-right:-7px}
+@media(max-width:660px) {
+  .wide,.divider {display:none}
+  .toolbar {min-height:58px; gap:10px}
+  .identity {font-size:18px; gap:3px}
+  .mark {width:28px}
+  .actions {gap:1px}
+  .actions .quiet {min-height:42px; min-width:35px; padding:6px}
+  .private span {display:none}
+  .private .icon {width:16px}
+  dialog {padding:18px}
+}
+@media print {
+  .actions, .close, dialog {display:none}
+  body {print-color-adjust:exact}
+  .bound {width:100%}
+}
